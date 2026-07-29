@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>I'm Sorry! 🥺</title>
+  <!-- Confetti JS for celebration -->
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Poppins', system-ui, -apple-system, sans-serif;
+    }
+
+    body {
+      background: #fce4ec;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      overflow: hidden;
+      position: relative;
+    }
+
+    /* Main Container Card */
+    .card {
+      background: white;
+      padding: 30px;
+      border-radius: 24px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+      text-align: center;
+      max-width: 380px;
+      width: 90%;
+      z-index: 10;
+      transition: all 0.3s ease;
+    }
+
+    .gif-container img {
+      width: 160px;
+      height: 160px;
+      object-fit: contain;
+      border-radius: 12px;
+      margin-bottom: 15px;
+    }
+
+    h1 {
+      color: #333;
+      font-size: 24px;
+      margin-bottom: 8px;
+    }
+
+    p {
+      color: #666;
+      font-size: 14px;
+      margin-bottom: 25px;
+      line-height: 1.4;
+    }
+
+    /* Button Area */
+    .btn-group {
+      display: flex;
+      justify-content: center;
+      gap: 15px;
+      position: relative;
+    }
+
+    .btn {
+      padding: 12px 28px;
+      border: none;
+      border-radius: 50px;
+      font-size: 16px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 0.2s ease, background 0.2s ease;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    }
+
+    .btn-yes {
+      background-color: #4caf50;
+      color: white;
+    }
+
+    .btn-yes:hover {
+      background-color: #43a047;
+      transform: scale(1.05);
+    }
+
+    .btn-no {
+      background-color: #f44336;
+      color: white;
+    }
+
+    /* Spawned floating Yes buttons */
+    .floating-yes {
+      position: absolute;
+      background-color: #4caf50;
+      color: white;
+      border: none;
+      padding: 10px 22px;
+      border-radius: 50px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+      animation: popIn 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+      z-index: 20;
+      white-space: nowrap;
+    }
+
+    .floating-yes:hover {
+      transform: scale(1.1);
+      background-color: #43a047;
+    }
+
+    @keyframes popIn {
+      0% { transform: scale(0); opacity: 0; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    .btn-thanku {
+      background-color: #7c4dff;
+      color: white;
+      margin-top: 20px;
+      width: 100%;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Card 1: The Apology Card -->
+  <div class="card" id="apology-card">
+    <div class="gif-container">
+      <img src="https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExdWU0bmRhZjhseWZ0NHZlZmpxNm9kM2hhNWdzMWRxcW9mNmR0cTZmZyZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9cw/L95W4M8YrnAJ508Dkt/giphy.gif" alt="Panda Apologizing">
+    </div>
+    <h1 id="card-heading">I'm Sorry! 🥺</h1>
+    <p id="card-subtext">I know I messed up... Can you please forgive me?</p>
+    <div class="btn-group">
+      <button class="btn btn-yes" onclick="handleYesClick()">Yes</button>
+      <button class="btn btn-no" id="no-btn" onclick="handleNoClick()">No</button>
+    </div>
+  </div>
+
+  <!-- Card 2: Success Card -->
+  <div class="card hidden" id="success-card">
+    <div class="gif-container">
+      <img src="https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExOHp1eHN3MjUxdHdtODNqOTh0ejZnaTZubmIzeXZpdzVsc205ODByMSZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9cw/c4C345SipK8ZtA0Y34/giphy.gif" alt="Cute Penguin Celebration">
+    </div>
+    <h1>I KNEW IT! You're the best! 🎉</h1>
+    <p>I promise to do better! You're the absolute best! 💖</p>
+    <button class="btn btn-thanku" onclick="alert('Love you! ❤️')">Thanku</button>
+  </div>
+
+  <script>
+    const messages = [
+      "Pretty please? 🥺",
+      "You're so cute 💕",
+      "Hmm, pretty please?",
+      "Forgive me? ✨",
+      "Please chiku ji! ❤️",
+      "I'm really sorry! 😭",
+      "Yes please!",
+      "Don't stay mad! 🌸",
+      "Look here 👇",
+      "Just press Yes!"
+    ];
+
+    let noClickCount = 0;
+
+    function handleYesClick() {
+      // If she clicks YES on the very first try without clicking NO at all
+      if (noClickCount === 0) {
+        alert("Wait, you didn't even try clicking NO? 😜 Try pressing No first!");
+        // Simulate a 'No' click to spawn buttons anyway!
+        handleNoClick();
+      } else {
+        // If she has already interacted with No or spawned buttons, celebrate!
+        handleForgive();
+      }
+    }
+
+    function handleNoClick() {
+      noClickCount++;
+      
+      // Spawn extra 'Yes' buttons across the screen
+      const spawnCount = Math.min(4 + noClickCount * 2, 12);
+
+      for (let i = 0; i < spawnCount; i++) {
+        createFloatingYesButton();
+      }
+    }
+
+    function createFloatingYesButton() {
+      const btn = document.createElement('button');
+      btn.className = 'floating-yes';
+
+      const randomMsg = messages[Math.floor(Math.random() * messages.length)];
+      btn.innerText = `Yes (${randomMsg})`;
+
+      // Random position on screen
+      const x = Math.random() * (window.innerWidth - 140);
+      const y = Math.random() * (window.innerHeight - 60);
+
+      btn.style.left = `${x}px`;
+      btn.style.top = `${y}px`;
+
+      // Any of these floating Yes buttons will lead to the final victory screen!
+      btn.onclick = handleForgive;
+      document.body.appendChild(btn);
+    }
+
+    function handleForgive() {
+      document.getElementById('apology-card').classList.add('hidden');
+      document.querySelectorAll('.floating-yes').forEach(el => el.remove());
+
+      document.getElementById('success-card').classList.remove('hidden');
+
+      // Trigger Confetti Party
+      const duration = 3 * 1000;
+      const end = Date.now() + duration;
+
+      (function frame() {
+        confetti({
+          particleCount: 5,
+          angle: 60,
+          spread: 55,
+          origin: { x: 0 }
+        });
+        confetti({
+          particleCount: 5,
+          angle: 120,
+          spread: 55,
+          origin: { x: 1 }
+        });
+
+        if (Date.now() < end) {
+          requestAnimationFrame(frame);
+        }
+      }());
+    }
+  </script>
+</body>
+</html>
+
