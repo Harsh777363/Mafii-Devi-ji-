@@ -38,8 +38,8 @@
     }
 
     .gif-container img {
-      width: 160px;
-      height: 160px;
+      width: 170px;
+      height: 170px;
       object-fit: contain;
       border-radius: 12px;
       margin-bottom: 15px;
@@ -109,8 +109,7 @@
       white-space: nowrap;
     }
 
-<img src="https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExOHp1eHN3MjUxdHdtODNqOTh0ejZnaTZubmIzeXZpdzVsc205ODByMSZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9cw/c4C345SipK8ZtA0Y34/giphy.gif" alt="Cute Sad Panda">
-    
+    .floating-yes:hover {
       transform: scale(1.1);
       background-color: #43a047;
     }
@@ -137,12 +136,12 @@
   <!-- Card 1: The Apology Card -->
   <div class="card" id="apology-card">
     <div class="gif-container">
-      <img src="https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExdWU0bmRhZjhseWZ0NHZlZmpxNm9kM2hhNWdzMWRxcW9mNmR0cTZmZyZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9cw/L95W4M8YrnAJ508Dkt/giphy.gif" alt="Panda Apologizing">
+      <img src="https://media.tenor.com/m/8Y3A4eA3SCAAAAAC/peach-goma.gif" alt="Panda Apologizing">
     </div>
-    <h1 id="card-heading">I'm Sorry! 🥺</h1>
-    <p id="card-subtext">I know I messed up... Can you please forgive me?</p>
+    <h1>I'm Sorry! 🥺</h1>
+    <p>I know I messed up... Can you please forgive me?</p>
     <div class="btn-group">
-      <button class="btn btn-yes" onclick="handleYesClick()">Yes</button>
+      <button class="btn btn-yes" onclick="handleForgive()">Yes</button>
       <button class="btn btn-no" id="no-btn" onclick="handleNoClick()">No</button>
     </div>
   </div>
@@ -150,7 +149,7 @@
   <!-- Card 2: Success Card -->
   <div class="card hidden" id="success-card">
     <div class="gif-container">
-      <img src="https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExOHp1eHN3MjUxdHdtODNqOTh0ejZnaTZubmIzeXZpdzVsc205ODByMSZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9cw/c4C345SipK8ZtA0Y34/giphy.gif" alt="Cute Penguin Celebration">
+      <img src="https://media.tenor.com/m/Z6mH84kI1EIAAAAC/peach-and-goma-hug.gif" alt="Panda Happy Hug">
     </div>
     <h1>I KNEW IT! You're the best! 🎉</h1>
     <p>I promise to do better! You're the absolute best! 💖</p>
@@ -173,23 +172,11 @@
 
     let noClickCount = 0;
 
-    function handleYesClick() {
-      // If she clicks YES on the very first try without clicking NO at all
-      if (noClickCount === 0) {
-        alert("Wait, you didn't even try clicking NO? 😜 Try pressing No first!");
-        // Simulate a 'No' click to spawn buttons anyway!
-        handleNoClick();
-      } else {
-        // If she has already interacted with No or spawned buttons, celebrate!
-        handleForgive();
-      }
-    }
-
     function handleNoClick() {
       noClickCount++;
       
       // Spawn extra 'Yes' buttons across the screen
-      const spawnCount = Math.min(4 + noClickCount * 2, 12);
+      const spawnCount = Math.min(4 + noClickCount * 2, 10);
 
       for (let i = 0; i < spawnCount; i++) {
         createFloatingYesButton();
@@ -210,7 +197,6 @@
       btn.style.left = `${x}px`;
       btn.style.top = `${y}px`;
 
-      // Any of these floating Yes buttons will lead to the final victory screen!
       btn.onclick = handleForgive;
       document.body.appendChild(btn);
     }
@@ -221,7 +207,7 @@
 
       document.getElementById('success-card').classList.remove('hidden');
 
-      // Trigger Confetti Party
+      // Trigger Confetti
       const duration = 3 * 1000;
       const end = Date.now() + duration;
 
@@ -247,4 +233,3 @@
   </script>
 </body>
 </html>
-
